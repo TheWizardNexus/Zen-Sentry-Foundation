@@ -24,7 +24,7 @@
 
 ## The mission
 
-Zen Sentry Foundation is a veteran-owned and operated Texas nonprofit organization recognized as tax-exempt under section 501(c)(3) of the Internal Revenue Code. It advances upstream behavioral health, Veteran suicide prevention, responsible AI ethics, and human-centered systems that strengthen support before crisis. Its public work sits within [The Wizard Nexus (TWiN)](https://thewizardnexus.com/) ecosystem while the organizations keep their legal and governance boundaries explicit.
+Zen Sentry Foundation is a veteran-owned and operated Texas nonprofit organization with IRS section 501(c)(3) tax-exempt application pending (not yet filed). It advances upstream behavioral health, Veteran suicide prevention, responsible AI ethics, and human-centered systems that strengthen support before crisis. Its public work sits within [The Wizard Nexus (TWiN)](https://thewizardnexus.com/) ecosystem while the organizations keep their legal and governance boundaries explicit.
 
 The operating path is deliberately human:
 

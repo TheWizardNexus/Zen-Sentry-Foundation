@@ -51,9 +51,11 @@ for (const page of pages) {
     assert.match(html, /<html lang="en">/);
     assert.equal((html.match(/<h1\b/g) || []).length, 1, page + " must have exactly one h1");
     assert.match(html, /class="skip-link"/);
-    assert.match(html, /aria-label="Primary navigation"/);
+    assert.match(html, /aria-label="Primary"/);
     assert.match(html, /aria-controls="primary-navigation"/);
-    assert.match(html, /rel="canonical"/);
+    assert.match(html, /rel="canonical" href="https:\/\/zen-sentry-foundation\.thewizardnexus\.com\//);
+    assert.match(html, /name="twitter:image:alt"/);
+    if (page !== "404.html") assert.match(html, /application\/ld\+json/);
     assert.match(html, /property="og:image"/);
     assert.match(html, /name="description"/);
     assert.match(html, /data-page="/);
@@ -86,13 +88,13 @@ test("every page connects back to TWiN and preserves public brand capitalization
   for (const page of pages) {
     const html = read(page);
     const visibleText = html.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ");
-    assert.match(html, /href="https:\/\/www\.thewizardnexus\.com\/index\.html"[^>]*>Visit TWiN ↗<\/a>/);
+    assert.match(html, /href="https:\/\/thewizardnexus\.com\/"[^>]*>Visit TWiN ↗<\/a>/);
     assert.doesNotMatch(visibleText, /\bveteran\b/, page + " contains a lowercase public use of Veteran");
     assert.doesNotMatch(visibleText, /\bTWIN\b|The Wizard Nexus/, page + " does not use the TWiN public brand styling");
     assert.doesNotMatch(html, /signal-dot[^>]*><\/span>0[1-5]\s*\/\//, page + " retains a decorative page number");
   }
 
-  assert.match(read("contact.html"), /href="https:\/\/thewizardnexus\.github\.io\/TheWizardNexus\.com\/contact\.html"/);
+  assert.match(read("contact.html"), /href="https:\/\/thewizardnexus\.com\/contact\.html"/);
   assert.match(read("styles.css"), /#primary-navigation \.nav-twin \{[^}]*text-transform:\s*none;/s);
 });
 
@@ -109,7 +111,8 @@ test("public claims retain the verified maturity and legal boundaries", () => {
   const publicText = [...pages.map(read), read("README.md")].join("\n");
   assert.doesNotMatch(publicText, /\$25,000|75 veterans|program completed|funds received/i);
   assert.match(publicText, /veteran-owned and operated Texas nonprofit organization/i);
-  assert.match(publicText, /tax-exempt under section 501\(c\)\(3\)/i);
+  assert.match(publicText, /501\(c\)\(3\)[^\n]*application(?: is)? pending/i);
+  assert.doesNotMatch(publicText, /is recognized as tax-exempt under section 501\(c\)\(3\)/i);
   assert.match(publicText, /\$6,000(?:\s|\*)+CenterPoint Energy Foundation/i);
   assert.match(publicText, /selected (?:for|Zen Sentry for)/i);
   assert.match(publicText, /human scoring (remains|is) (the )?next/i);
