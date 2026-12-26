@@ -94,8 +94,21 @@ test("every page connects back to TWiN and preserves public brand capitalization
     assert.doesNotMatch(html, /signal-dot[^>]*><\/span>0[1-5]\s*\/\//, page + " retains a decorative page number");
   }
 
-  assert.match(read("contact.html"), /href="https:\/\/thewizardnexus\.com\/contact\.html"/);
+  assert.match(read("contact.html"), /href="https:\/\/roshi\.thewizardnexus\.com\/"/);
   assert.match(read("styles.css"), /#primary-navigation \.nav-twin \{[^}]*text-transform:\s*none;/s);
+});
+
+test("public HTML stays free of GitHub, contact.html, local, and SKU clutter", () => {
+  for (const page of pages) {
+    const html = read(page);
+    assert.doesNotMatch(html, /github\.com/i, page + " must not contain github.com links");
+    assert.doesNotMatch(html, /github\.io/i, page + " must not contain github.io links");
+    assert.doesNotMatch(html, /https?:\/\/(?:www\.)?thewizardnexus\.com\/contact\.html/i, page + " must not contain consulting contact.html links");
+    assert.doesNotMatch(html, /\bSKU\b/, page + " must not contain raw SKU strings");
+    assert.doesNotMatch(html, /127\.0\.0\.1/, page + " must not contain 127.0.0.1 URLs");
+    assert.doesNotMatch(html, /\.local\b/i, page + " must not contain .local URLs");
+    assert.doesNotMatch(html, /&amp;amp;/, page + " must not contain double-encoded &amp;amp; entities");
+  }
 });
 
 test("visible typography keeps an explicit 14 pixel minimum", () => {
