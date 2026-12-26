@@ -55,7 +55,7 @@ for (const page of pages) {
     assert.match(html, /aria-controls="primary-navigation"/);
     assert.match(html, /rel="canonical" href="https:\/\/zen-sentry-foundation\.thewizardnexus\.com\//);
     assert.match(html, /name="twitter:image:alt"/);
-    if (page !== "404.html") assert.match(html, /application\/ld\+json/);
+    assert.match(html, /application\/ld\+json/);
     assert.match(html, /property="og:image"/);
     assert.match(html, /name="description"/);
     assert.match(html, /data-page="/);
@@ -119,8 +119,8 @@ test("public claims retain the verified maturity and legal boundaries", () => {
   assert.doesNotMatch(publicText, /tax-deductible|deductibility/i);
 });
 
-test("the custom 404 resolves assets and navigation from the project root", () => {
-  assert.match(read("404.html"), /<base href="\/Zen-Sentry-Foundation\/">/);
+test("the custom 404 resolves assets and navigation from the site root", () => {
+  assert.match(read("404.html"), /<base href="\/">/);
 });
 
 test("the repository header and deployment workflow match the house pattern", () => {
